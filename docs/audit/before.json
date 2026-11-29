@@ -1,0 +1,372 @@
+{
+ "comparison": {
+  "id": "9ef6793b6f31423aacd93c12463c07bf",
+  "weights": {
+   "signal_strength": 0.3,
+   "signal_stability": 0.2,
+   "low_noise": 0.2,
+   "low_drift": 0.15,
+   "repeatability": 0.15
+  },
+  "criteria": {
+   "signal_strength": {
+    "metric": "median_peak_to_peak_v",
+    "higher_is_better": true,
+    "description": "Median per-tap peak-to-peak voltage."
+   },
+   "signal_stability": {
+    "metric": "abs_drift_pct",
+    "higher_is_better": false,
+    "description": "Absolute % change between the first and last 50 s of taps."
+   },
+   "low_noise": {
+    "metric": "median_noise_rms_v",
+    "higher_is_better": false,
+    "description": "Median local noise RMS between taps (after mains filtering)."
+   },
+   "low_drift": {
+    "metric": "abs_trend_pct_per_100s",
+    "higher_is_better": false,
+    "description": "Absolute robust (Theil-Sen) trend slope in % per 100 s."
+   },
+   "repeatability": {
+    "metric": "tap_to_tap_cv_pct",
+    "higher_is_better": false,
+    "description": "Tap-to-tap coefficient of variation (std of successive differences / sqrt 2 / mean)."
+   }
+  },
+  "ranking": [
+   {
+    "experiment_id": "91c1b6af336146d5afaeda968b18ecee",
+    "name": "PVDF + 10 wt% BaTiO3 (re-test)",
+    "composition_wt_pct": 10.0,
+    "is_synthetic": false,
+    "feature_set_id": "37c5559665444b3398640506c6b2deea",
+    "metrics": {
+     "n_taps": 3993,
+     "mean_positive_peak_v": 0.4324102610228707,
+     "mean_negative_peak_v": -0.2575696562232422,
+     "median_peak_to_peak_v": 0.6571494329122346,
+     "mean_peak_to_peak_v": 0.6899799172461131,
+     "median_energy_v2s": 0.001362990281666927,
+     "median_noise_rms_v": 0.05301437621638464,
+     "median_tap_snr_db": 18.026213340261002,
+     "tap_to_tap_cv_pct": 17.844206239428217,
+     "anomaly_fraction": 0.010017530678687703,
+     "drift_pct": -8.276686682457228,
+     "abs_drift_pct": 8.276686682457228,
+     "trend_pct_per_100s": -1.5506900384308726,
+     "abs_trend_pct_per_100s": 1.5506900384308726,
+     "stability_label": "decreasing",
+     "spectral_snr_db": 12.636720680909814,
+     "spectral_sir_db": 8.221274783341219
+    },
+    "detection_ratio": 0.9971167667038877,
+    "joins_s": [],
+    "normalized": {
+     "signal_strength": 1.0,
+     "signal_stability": 0.6686637402610905,
+     "low_noise": 0.0,
+     "low_drift": 0.8060589636742472,
+     "repeatability": 1.0
+    },
+    "contributions": {
+     "signal_strength": 0.3,
+     "signal_stability": 0.1337327480522181,
+     "low_noise": 0.0,
+     "low_drift": 0.12090884455113708,
+     "repeatability": 0.15
+    },
+    "score": 0.7046415926033551,
+    "rank": 1
+   },
+   {
+    "experiment_id": "56d479fed1914faaac2e855934f60ef4",
+    "name": "Pure PVDF film",
+    "composition_wt_pct": 0.0,
+    "is_synthetic": false,
+    "feature_set_id": "a69953789f37455c8d8051bb04474668",
+    "metrics": {
+     "n_taps": 2031,
+     "mean_positive_peak_v": 0.12048380845818277,
+     "mean_negative_peak_v": -0.13447505367857301,
+     "median_peak_to_peak_v": 0.19744617411315463,
+     "mean_peak_to_peak_v": 0.2549588621367558,
+     "median_energy_v2s": 9.00101050889525e-05,
+     "median_noise_rms_v": 0.031629863626853945,
+     "median_tap_snr_db": 10.942963842775272,
+     "tap_to_tap_cv_pct": 58.6700778973294,
+     "anomaly_fraction": 0.0103397341211226,
+     "drift_pct": -0.20714913557858353,
+     "abs_drift_pct": 0.20714913557858353,
+     "trend_pct_per_100s": -0.7186287041085611,
+     "abs_trend_pct_per_100s": 0.7186287041085611,
+     "stability_label": "stable",
+     "spectral_snr_db": -2.756847801028374,
+     "spectral_sir_db": -4.375866670354752
+    },
+    "detection_ratio": 0.5088783140410551,
+    "joins_s": [
+     400.0
+    ],
+    "normalized": {
+     "signal_strength": 0.09365223907950534,
+     "signal_stability": 1.0,
+     "low_noise": 0.5210085484261346,
+     "low_drift": 1.0,
+     "repeatability": 0.0
+    },
+    "contributions": {
+     "signal_strength": 0.028095671723851603,
+     "signal_stability": 0.2,
+     "low_noise": 0.10420170968522693,
+     "low_drift": 0.15,
+     "repeatability": 0.0
+    },
+    "score": 0.4822973814090785,
+    "rank": 2
+   },
+   {
+    "experiment_id": "a0f3cea614c34729bb2d262dd5c85a74",
+    "name": "PVDF + 20 wt% BaTiO3",
+    "composition_wt_pct": 20.0,
+    "is_synthetic": false,
+    "feature_set_id": "11b8aea8092949a2b95918d00a5e8bdf",
+    "metrics": {
+     "n_taps": 3122,
+     "mean_positive_peak_v": 0.10182425354706905,
+     "mean_negative_peak_v": -0.051194101327118435,
+     "median_peak_to_peak_v": 0.1499453787727933,
+     "mean_peak_to_peak_v": 0.1530183548741875,
+     "median_energy_v2s": 6.78846468693573e-05,
+     "median_noise_rms_v": 0.011969919932261954,
+     "median_tap_snr_db": 18.5582303664001,
+     "tap_to_tap_cv_pct": 29.233171756395603,
+     "anomaly_fraction": 0.010249839846252402,
+     "drift_pct": 21.332906847391484,
+     "abs_drift_pct": 21.332906847391484,
+     "trend_pct_per_100s": 3.6222127752306226,
+     "abs_trend_pct_per_100s": 3.6222127752306226,
+     "stability_label": "conditioning",
+     "spectral_snr_db": 2.4406798603886286,
+     "spectral_sir_db": -7.369046523958006
+    },
+    "detection_ratio": 0.782119365065673,
+    "joins_s": [],
+    "normalized": {
+     "signal_strength": 0.0,
+     "signal_stability": 0.13257364455909182,
+     "low_noise": 1.0,
+     "low_drift": 0.32321803623886913,
+     "repeatability": 0.721035582230778
+    },
+    "contributions": {
+     "signal_strength": 0.0,
+     "signal_stability": 0.026514728911818365,
+     "low_noise": 0.2,
+     "low_drift": 0.048482705435830366,
+     "repeatability": 0.1081553373346167
+    },
+    "score": 0.38315277168226547,
+    "rank": 3
+   },
+   {
+    "experiment_id": "daf1b8af48e64ba182472d6d3d0ddcd8",
+    "name": "PVDF + 30 wt% BaTiO3",
+    "composition_wt_pct": 30.0,
+    "is_synthetic": false,
+    "feature_set_id": "de3415837fbb468da95099cef6750591",
+    "metrics": {
+     "n_taps": 3691,
+     "mean_positive_peak_v": 0.13921778373905516,
+     "mean_negative_peak_v": -0.20943499211478483,
+     "median_peak_to_peak_v": 0.3549218033685512,
+     "mean_peak_to_peak_v": 0.34865277585384,
+     "median_energy_v2s": 0.00046029046628238973,
+     "median_noise_rms_v": 0.029224908976705814,
+     "median_tap_snr_db": 17.371422803936674,
+     "tap_to_tap_cv_pct": 34.84680051351183,
+     "anomaly_fraction": 0.010024383635871038,
+     "drift_pct": 24.561675118449823,
+     "abs_drift_pct": 24.561675118449823,
+     "trend_pct_per_100s": 5.008908626737937,
+     "abs_trend_pct_per_100s": 5.008908626737937,
+     "stability_label": "increasing",
+     "spectral_snr_db": 3.8508058153505846,
+     "spectral_sir_db": 0.2682575134927704
+    },
+    "detection_ratio": 0.9251836685318208,
+    "joins_s": [],
+    "normalized": {
+     "signal_strength": 0.404130098966846,
+     "signal_stability": 0.0,
+     "low_noise": 0.5796024455775617,
+     "low_drift": 0.0,
+     "repeatability": 0.5835338332379968
+    },
+    "contributions": {
+     "signal_strength": 0.12123902969005379,
+     "signal_stability": 0.0,
+     "low_noise": 0.11592048911551234,
+     "low_drift": 0.0,
+     "repeatability": 0.08753007498569952
+    },
+    "score": 0.32468959379126566,
+    "rank": 4
+   }
+  ],
+  "methodology": "Each criterion is min-max normalised across the compared experiments (0 = worst, 1 = best, direction-aware) and combined as a weighted sum; weights are re-normalised to sum to 1. Scores are relative to this comparison set only.",
+  "caution": "Only one recording per composition is available, so differences include sample-to-sample and recording-to-recording variation. The ranking describes these recordings and does not establish a scientifically optimal composition.",
+  "n_compositions": 4
+ },
+ "summaries": {
+  "30.0": {
+   "latest": {
+    "dataset_id": "79a0dbf051cf486c853d3837a9fae4ab",
+    "feature_set_id": "de3415837fbb468da95099cef6750591",
+    "n_taps": 3691,
+    "analysed_at": "2026-11-29T17:46:23.660114+05:30",
+    "median_vpp_v": 0.3549218033685512,
+    "median_tap_snr_db": 17.371422803936674,
+    "detection_ratio": 0.9251836685318208,
+    "detection_mode": "periodic",
+    "spectral_snr_db": 3.8508058153505846,
+    "anomaly_result_id": "82cce40ace79407c895cb128c41d01df",
+    "anomaly_fraction": 0.010024383635871038,
+    "drift_model_id": "d92cb50fcbed46509f62b4909c6579e5",
+    "drift_pct": 24.561675118449823,
+    "stability_label": "increasing",
+    "compensation_result_id": "b510ef18aabe43498361d8491914c322",
+    "compensation_improves": true
+   },
+   "drift_window": {
+    "pct": 24.561675118449823,
+    "ci95": [
+     15.127704753386862,
+     32.079243726707986
+    ],
+    "first_median": 0.32355998912273615,
+    "last_median": 0.4030317424643542,
+    "window_s": 50.0
+   },
+   "model": "linear",
+   "comp": {
+    "drift_trend_reduction_pct_held_out": 88.44612110013604,
+    "improves_stability": true,
+    "verdict": "On held-out data the drift trend fell from +5.6 to -0.6 %/100 s (88% reduction) while tap-to-tap variability was preserved (ratio 0.98). Compensation improves stability on data it did not use. Note: this method recalibrates continuously from preceding taps, so it would also remove a genuine slow change in applied force. Without an independent force reference the two cannot be distinguished."
+   },
+   "anom": 37
+  },
+  "20.0": {
+   "latest": {
+    "dataset_id": "cfec18f166ff4ea48ea21b68c2c20caa",
+    "feature_set_id": "11b8aea8092949a2b95918d00a5e8bdf",
+    "n_taps": 3122,
+    "analysed_at": "2026-11-29T17:46:20.529442+05:30",
+    "median_vpp_v": 0.1499453787727933,
+    "median_tap_snr_db": 18.5582303664001,
+    "detection_ratio": 0.782119365065673,
+    "detection_mode": "periodic",
+    "spectral_snr_db": 2.4406798603886286,
+    "anomaly_result_id": "b2e11938af97473b9bdcdc45cd936685",
+    "anomaly_fraction": 0.010249839846252402,
+    "drift_model_id": "171a6ec4677b41c08c529c9e53579e72",
+    "drift_pct": 21.332906847391484,
+    "stability_label": "conditioning",
+    "compensation_result_id": "fb4a3bfa0d394618973c5de51a74c27b",
+    "compensation_improves": true
+   },
+   "drift_window": {
+    "pct": 21.332906847391484,
+    "ci95": [
+     16.715995209005968,
+     24.60874738105222
+    ],
+    "first_median": 0.13113535789289132,
+    "last_median": 0.15911034163617527,
+    "window_s": 50.0
+   },
+   "model": "exponential",
+   "comp": {
+    "drift_trend_reduction_pct_held_out": 73.64148557801012,
+    "improves_stability": true,
+    "verdict": "On held-out data the drift trend fell from +1.6 to +0.4 %/100 s (74% reduction) while tap-to-tap variability was preserved (ratio 1.01). Compensation improves stability on data it did not use. Note: this method recalibrates continuously from preceding taps, so it would also remove a genuine slow change in applied force. Without an independent force reference the two cannot be distinguished."
+   },
+   "anom": 32
+  },
+  "10.0": {
+   "latest": {
+    "dataset_id": "2b9d1566257346e8b52d5cba27683a36",
+    "feature_set_id": "37c5559665444b3398640506c6b2deea",
+    "n_taps": 3993,
+    "analysed_at": "2026-11-29T17:46:17.791917+05:30",
+    "median_vpp_v": 0.6571494329122346,
+    "median_tap_snr_db": 18.026213340261002,
+    "detection_ratio": 0.9971167667038877,
+    "detection_mode": "threshold",
+    "spectral_snr_db": 12.636720680909814,
+    "anomaly_result_id": "e3d43ba9af8d4336b3a95d6287d849cb",
+    "anomaly_fraction": 0.010017530678687703,
+    "drift_model_id": "a04b744973c34c7aae0748c8f3006bed",
+    "drift_pct": -8.276686682457228,
+    "stability_label": "decreasing",
+    "compensation_result_id": "3a900cb4f9994d82a80dd51204d09134",
+    "compensation_improves": true
+   },
+   "drift_window": {
+    "pct": -8.276686682457228,
+    "ci95": [
+     -9.842826554184416,
+     -5.663165522003384
+    ],
+    "first_median": 0.6905244632034964,
+    "last_median": 0.6333719169184233,
+    "window_s": 50.0
+   },
+   "model": "linear",
+   "comp": {
+    "drift_trend_reduction_pct_held_out": 91.90979504193263,
+    "improves_stability": true,
+    "verdict": "On held-out data the drift trend fell from -1.0 to -0.1 %/100 s (92% reduction) while tap-to-tap variability was preserved (ratio 1.00). Compensation improves stability on data it did not use. Note: this method recalibrates continuously from preceding taps, so it would also remove a genuine slow change in applied force. Without an independent force reference the two cannot be distinguished."
+   },
+   "anom": 40
+  },
+  "0.0": {
+   "latest": {
+    "dataset_id": "cf9564b5c4d14d018c19a115fc0d4889",
+    "feature_set_id": "a69953789f37455c8d8051bb04474668",
+    "n_taps": 2031,
+    "analysed_at": "2026-11-29T17:47:30.614774+05:30",
+    "median_vpp_v": 0.19744617411315463,
+    "median_tap_snr_db": 10.942963842775272,
+    "detection_ratio": 0.5088783140410551,
+    "detection_mode": "periodic",
+    "spectral_snr_db": -2.756847801028374,
+    "anomaly_result_id": "4b5c03491d384c308d3f2045e575aedd",
+    "anomaly_fraction": 0.0103397341211226,
+    "drift_model_id": "022af082f388402dacac340b8d595da2",
+    "drift_pct": -0.20714913557858353,
+    "stability_label": "stable",
+    "compensation_result_id": "c4f5015a525b42d4ae02ef95781062e3",
+    "compensation_improves": false
+   },
+   "drift_window": {
+    "pct": -0.20714913557858353,
+    "ci95": [
+     -5.283524943291759,
+     3.2934924257851557
+    ],
+    "first_median": 0.18786312007639383,
+    "last_median": 0.18747396324708462,
+    "window_s": 50.0
+   },
+   "model": "constant",
+   "comp": {
+    "drift_trend_reduction_pct_held_out": 63.863044606815954,
+    "improves_stability": false,
+    "verdict": "Drift over the recording is below 2%, so compensation is not needed. Any flattening shown is cosmetic and should not be reported as an improvement. Note: this method recalibrates continuously from preceding taps, so it would also remove a genuine slow change in applied force. Without an independent force reference the two cannot be distinguished."
+   },
+   "anom": 21
+  }
+ }
+}

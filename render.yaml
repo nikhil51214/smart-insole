@@ -1,0 +1,48 @@
+databases:
+  - name: smart-insole-db
+    databaseName: insole
+    user: insole
+    plan: free
+    region: oregon
+
+services:
+  - type: web
+    name: smart-insole-backend
+    runtime: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: backend
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: smart-insole-db
+          property: connectionString
+      - key: DATA_DIR
+        value: /tmp/insole_data
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ENVIRONMENT
+        value: production
+      - key: MAX_UPLOAD_MB
+        value: "100"
+      - key: PORT
+        value: "8000"
+
+  - type: web
+    name: smart-insole-frontend
+    runtime: docker
+    dockerfilePath: frontend/Dockerfile
+    dockerContext: frontend
+    plan: free
+    region: oregon
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: BACKEND_URL
+        fromService:
+          type: web
+          name: smart-insole-backend
+          property: host

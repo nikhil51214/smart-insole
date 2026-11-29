@@ -1,0 +1,80 @@
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/400-italic.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Bench notebook palette: cool paper, white sheets, graphite ink, one cobalt action colour.
+  Composition colours (0/10/20/30 wt%) are reserved for data and never used for chrome.
+*/
+@layer base {
+  :root {
+    --background: 150 7% 95%;          /* paper  #F2F4F3 */
+    --foreground: 213 27% 13%;         /* ink    #18202A */
+    --card: 0 0% 100%;                 /* sheet  #FFFFFF */
+    --card-foreground: 213 27% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 27% 13%;
+    --primary: 229 59% 43%;            /* cobalt #2D44B0 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 150 8% 91%;
+    --secondary-foreground: 213 27% 16%;
+    --muted: 140 7% 94%;
+    --muted-foreground: 214 13% 36%;   /* graphite, 6.5:1 on white */
+    --accent: 229 45% 95%;
+    --accent-foreground: 229 61% 32%;
+    --destructive: 4 76% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 150 61% 28%;
+    --warning: 36 100% 26%;
+    --warning-surface: 39 78% 95%;
+    --border: 204 12% 86%;             /* rule   #D5DBDF */
+    --input: 207 11% 76%;
+    --ring: 229 59% 43%;
+    --radius: 0.5rem;
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 213 27% 13%;
+    --sidebar-muted: 214 13% 36%;
+    --sidebar-accent: 229 45% 95%;
+  }
+  .dark {
+    --background: 213 24% 9%;
+    --foreground: 210 18% 91%;
+    --card: 215 23% 12%;
+    --card-foreground: 210 18% 91%;
+    --popover: 215 23% 13%;
+    --popover-foreground: 210 18% 91%;
+    --primary: 228 79% 75%;
+    --primary-foreground: 230 50% 12%;
+    --secondary: 214 18% 18%;
+    --secondary-foreground: 210 18% 91%;
+    --muted: 214 18% 15%;
+    --muted-foreground: 211 13% 68%;
+    --accent: 229 30% 21%;
+    --accent-foreground: 229 80% 86%;
+    --destructive: 4 72% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 150 50% 55%;
+    --warning: 38 85% 62%;
+    --warning-surface: 36 40% 14%;
+    --border: 213 18% 21%;
+    --input: 213 16% 30%;
+    --ring: 228 79% 75%;
+    --sidebar: 215 23% 11%;
+    --sidebar-foreground: 210 18% 91%;
+    --sidebar-muted: 211 13% 68%;
+    --sidebar-accent: 229 30% 21%;
+  }
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-background text-foreground antialiased; font-size: 14px; line-height: 1.5; }
+  h1, h2, h3 { text-wrap: balance; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}

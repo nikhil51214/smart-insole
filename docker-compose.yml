@@ -1,0 +1,63 @@
+# Smart Insole Analytics: PostgreSQL + FastAPI backend + Next.js frontend.
+# Usage: cp .env.example .env && docker compose up --build
+# Load the four sample recordings: docker compose --profile seed run --rm seed
+name: insole-analytics
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-insole}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-insole}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-insole}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-insole}
+      DATA_DIR: /data
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-100}
+      ENVIRONMENT: production
+    volumes:
+      - appdata:/data
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+  seed:
+    profiles: ["seed"]
+    build: ./backend
+    depends_on:
+      backend:
+        condition: service_healthy
+    entrypoint: ["python", "scripts/seed_experiments.py", "--api", "http://backend:8000/api", "--data", "/sample_data"]
+    volumes:
+      - ./sample_data:/sample_data:ro
+
+volumes:
+  pgdata:
+  appdata:

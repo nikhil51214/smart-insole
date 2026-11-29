@@ -1,0 +1,523 @@
+{
+ "summaries": {
+  "30.0": {
+   "latest": {
+    "dataset_id": "79a0dbf051cf486c853d3837a9fae4ab",
+    "feature_set_id": "4463528762b6436facb8387e9cec37ca",
+    "n_taps": 3357,
+    "analysed_at": "2026-11-29T18:53:49.370971+05:30",
+    "median_vpp_v": 0.4143293763730163,
+    "median_tap_snr_db": 18.248542077372708,
+    "detection_ratio": 0.8415146575905531,
+    "detection_mode": "periodic",
+    "spectral_snr_db": 3.421385929658527,
+    "anomaly_result_id": "4515ae00e22d4216a12863489d1345e2",
+    "anomaly_fraction": 0.01012809055704498,
+    "drift_model_id": "7b476a5a85e842f7bb85de713d52182e",
+    "drift_pct": 26.28658234541262,
+    "stability_label": "increasing",
+    "compensation_result_id": "def1d81ef9f34b4db38d54a9650d5001",
+    "compensation_improves": null
+   },
+   "drift_window": {
+    "pct": 26.28658234541262,
+    "ci95": [
+     14.915157740820502,
+     34.745827714271
+    ],
+    "first_median": 0.37332334684441437,
+    "last_median": 0.4714572958273217,
+    "window_s": 50.0
+   },
+   "model": "linear",
+   "trend": {
+    "slope_v_per_s": 0.00021657232684423999,
+    "slope_pct_per_100s": 5.232722675568803,
+    "ci95_pct_per_100s": [
+     3.480558837934524,
+     6.378321394579623
+    ],
+    "ci95_independent_bins_pct_per_100s": [
+     4.361296684247625,
+     6.112959754686682
+    ]
+   },
+   "stability": {
+    "label": "increasing",
+    "explanation": "Output increases steadily (+26.3%) with no plateau within the window.",
+    "first_vs_last_ci_includes_zero": false
+   },
+   "amp_warn": [
+    "The recorder's vertical resolution is coarse for this signal: one ADC step is 40 mV, the median peak-to-peak spans only 10 steps and the noise RMS 0.76 steps. Noise below about one step is mostly quantisation, so the noise value reflects the oscilloscope's volts-per-division setting as much as the sensor. Use a finer vertical scale.",
+    "Median peak-to-peak is only 3.4 times the noise-only value, so relative changes such as drift are attenuated: in synthetic tests with a true -10% drift, ratios of 2.0 to 2.3 gave -6.9% to -8.1% and ratios of 4.4 to 5.2 gave -8.3% to -9.2%. Treat drift magnitudes as lower bounds."
+   ],
+   "comp": {
+    "improves_stability": null,
+    "verdict": "The held-out drift trend changed from +6.5 to +0.3 %/100 s, but this method divides each tap by a reference built from the taps just before it, so it removes any slow change by construction. In a synthetic test it removed a genuine 10% drop in applied force just as completely. Flattening is therefore not evidence that sensor drift was corrected; that needs an independent force reference or a known-drift test.",
+    "held_out_drift_significant": true
+   },
+   "anom": {
+    "n_anomalies": 34,
+    "robust_z_rate": 0.044682752457551385
+   }
+  },
+  "20.0": {
+   "latest": {
+    "dataset_id": "cfec18f166ff4ea48ea21b68c2c20caa",
+    "feature_set_id": "e2ba9d87028344c0865b9d52a3e8f7eb",
+    "n_taps": 2466,
+    "analysed_at": "2026-11-29T18:53:53.423980+05:30",
+    "median_vpp_v": 0.18105971882749655,
+    "median_tap_snr_db": 18.153724698025673,
+    "detection_ratio": 0.6178115804640715,
+    "detection_mode": "periodic",
+    "spectral_snr_db": 2.1114130715768042,
+    "anomaly_result_id": "f94b666281bd4ef3abc151c8ad791734",
+    "anomaly_fraction": 0.01013787510137875,
+    "drift_model_id": "efe41e34676d4a5cb894dc118757764c",
+    "drift_pct": 26.201577258393517,
+    "stability_label": "conditioning",
+    "compensation_result_id": "35c7f232e47044cea1630c80379e7837",
+    "compensation_improves": null
+   },
+   "drift_window": {
+    "pct": 26.201577258393517,
+    "ci95": [
+     18.864189823203525,
+     35.52237083203979
+    ],
+    "first_median": 0.15672200858743576,
+    "last_median": 0.19778564674837887,
+    "window_s": 50.0
+   },
+   "model": "exponential",
+   "trend": {
+    "slope_v_per_s": 5.19784486712706e-05,
+    "slope_pct_per_100s": 2.811638825274339,
+    "ci95_pct_per_100s": [
+     -1.2314695082776506,
+     5.410711128272204
+    ],
+    "ci95_independent_bins_pct_per_100s": [
+     1.8497543764117015,
+     3.6715589931767307
+    ]
+   },
+   "stability": {
+    "label": "conditioning",
+    "explanation": "Output increases (+26.2%) towards a plateau, consistent with a conditioning (break-in) period.",
+    "first_vs_last_ci_includes_zero": false
+   },
+   "amp_warn": [
+    "The recorder's vertical resolution is coarse for this signal: one ADC step is 20 mV, the median peak-to-peak spans only 9 steps and the noise RMS 0.76 steps. Noise below about one step is mostly quantisation, so the noise value reflects the oscilloscope's volts-per-division setting as much as the sensor. Use a finer vertical scale.",
+    "Median peak-to-peak is only 2.9 times the noise-only value, so relative changes such as drift are attenuated: in synthetic tests with a true -10% drift, ratios of 2.0 to 2.3 gave -6.9% to -8.1% and ratios of 4.4 to 5.2 gave -8.3% to -9.2%. Treat drift magnitudes as lower bounds.",
+    "20% of the tap-to-tap amplitude variation follows the sub-sample position of the peak (sampling phase), so raw tap-to-tap CV overstates the sensor's variability. Sample at 1 ms or faster."
+   ],
+   "comp": {
+    "improves_stability": null,
+    "verdict": "The uncompensated held-out segment has no statistically significant drift trend (95% CI of the slope -5.8 to +3.6 %/100 s), so there is nothing to compensate there and the held-out test cannot show whether the method works.",
+    "held_out_drift_significant": false
+   },
+   "anom": {
+    "n_anomalies": 25,
+    "robust_z_rate": 0.029197080291970802
+   }
+  },
+  "10.0": {
+   "latest": {
+    "dataset_id": "2b9d1566257346e8b52d5cba27683a36",
+    "feature_set_id": "c7b90fff77464893be113a84dd30cc60",
+    "n_taps": 3993,
+    "analysed_at": "2026-11-29T18:53:56.682165+05:30",
+    "median_vpp_v": 0.6903489942128438,
+    "median_tap_snr_db": 18.44937681463465,
+    "detection_ratio": 0.997100513259,
+    "detection_mode": "threshold",
+    "spectral_snr_db": 12.514460092111284,
+    "anomaly_result_id": "9f9b0dae69114f64a974c2758b3e55c8",
+    "anomaly_fraction": 0.010017530678687703,
+    "drift_model_id": "26bd83833a674a0593f2a251582eaaaa",
+    "drift_pct": -8.1451881189236,
+    "stability_label": "decreasing",
+    "compensation_result_id": "dd6711826cc94a85a956017599b92aea",
+    "compensation_improves": null
+   },
+   "drift_window": {
+    "pct": -8.1451881189236,
+    "ci95": [
+     -10.03327604055024,
+     -5.9221255538311075
+    ],
+    "first_median": 0.726203278832144,
+    "last_median": 0.6670526556454746,
+    "window_s": 50.0
+   },
+   "model": "linear",
+   "trend": {
+    "slope_v_per_s": -0.00010298098851376354,
+    "slope_pct_per_100s": -1.4946667513668423,
+    "ci95_pct_per_100s": [
+     -2.3335551074902687,
+     -0.372040130412469
+    ],
+    "ci95_independent_bins_pct_per_100s": [
+     -1.8190860145906498,
+     -1.188409140661596
+    ]
+   },
+   "stability": {
+    "label": "decreasing",
+    "explanation": "Output decreases steadily (-8.1%) with no plateau within the window.",
+    "first_vs_last_ci_includes_zero": false
+   },
+   "amp_warn": [
+    "Median peak-to-peak is only 3.1 times the noise-only value, so relative changes such as drift are attenuated: in synthetic tests with a true -10% drift, ratios of 2.0 to 2.3 gave -6.9% to -8.1% and ratios of 4.4 to 5.2 gave -8.3% to -9.2%. Treat drift magnitudes as lower bounds.",
+    "82% of the tap-to-tap amplitude variation follows the sub-sample position of the peak (sampling phase), so raw tap-to-tap CV overstates the sensor's variability. Sample at 1 ms or faster."
+   ],
+   "comp": {
+    "improves_stability": null,
+    "verdict": "The uncompensated held-out segment has no statistically significant drift trend (95% CI of the slope -1.7 to +0.2 %/100 s), so there is nothing to compensate there and the held-out test cannot show whether the method works.",
+    "held_out_drift_significant": false
+   },
+   "anom": {
+    "n_anomalies": 40,
+    "robust_z_rate": 0.040320560981718004
+   }
+  },
+  "0.0": {
+   "latest": {
+    "dataset_id": "cf9564b5c4d14d018c19a115fc0d4889",
+    "feature_set_id": "93cf4550ac114ec4acf3e3cd4b560b30",
+    "n_taps": 1465,
+    "analysed_at": "2026-11-29T18:54:00.562286+05:30",
+    "median_vpp_v": 0.31626880379774186,
+    "median_tap_snr_db": 15.49396543616082,
+    "detection_ratio": 0.36710222795603636,
+    "detection_mode": "periodic",
+    "spectral_snr_db": -4.8453703382199,
+    "anomaly_result_id": "8a77c25c0991418eaac232e690f94d1d",
+    "anomaly_fraction": 0.010238907849829351,
+    "drift_model_id": "6b0860a2400741a5a5190e610d4e4a08",
+    "drift_pct": -15.825924599827019,
+    "stability_label": "not measurable",
+    "compensation_result_id": "d7de64c69b704d41aa02b2bdd338ea0e",
+    "compensation_improves": null
+   },
+   "drift_window": {
+    "pct": -15.825924599827019,
+    "ci95": [
+     -33.63384334253044,
+     -5.200288969356095
+    ],
+    "first_median": 0.29998525891216266,
+    "last_median": 0.25250981802612793,
+    "window_s": 50.0
+   },
+   "model": "linear",
+   "trend": {
+    "slope_v_per_s": -0.00017263303511028908,
+    "slope_pct_per_100s": -6.1555522757572625,
+    "ci95_pct_per_100s": [
+     -10.65494023190916,
+     -0.9918099524473617
+    ],
+    "ci95_independent_bins_pct_per_100s": [
+     -9.447109257599621,
+     -3.0761818201693467
+    ]
+   },
+   "stability": {
+    "label": "not measurable",
+    "explanation": "The per-tap amplitude is less than twice the peak-to-peak of noise alone, so the measured change mostly reflects noise and tap selection. Changing only the tap acceptance threshold moved this recording's first-versus-last change from -0.2% to -15.8% during the audit. No stability statement is made.",
+    "first_vs_last_ci_includes_zero": false,
+    "label_from_data": "decreasing"
+   },
+   "amp_warn": [
+    "The recorder's vertical resolution is coarse for this signal: one ADC step is 40 mV, the median peak-to-peak spans only 8 steps and the noise RMS 0.88 steps. Noise below about one step is mostly quantisation, so the noise value reflects the oscilloscope's volts-per-division setting as much as the sensor. Use a finer vertical scale.",
+    "Median peak-to-peak (316 mV) is less than twice the peak-to-peak of noise alone (164 mV); amplitude, drift and repeatability values for this recording mostly reflect noise."
+   ],
+   "comp": {
+    "improves_stability": null,
+    "verdict": "The uncompensated held-out segment has no statistically significant drift trend (95% CI of the slope -3.6 to +10.2 %/100 s), so there is nothing to compensate there and the held-out test cannot show whether the method works.",
+    "held_out_drift_significant": false
+   },
+   "anom": {
+    "n_anomalies": 15,
+    "robust_z_rate": 0.07713310580204778
+   }
+  }
+ },
+ "comparison": {
+  "id": "95a0eda4b8234c83a5322e0dbee76daf",
+  "weights": {
+   "signal_strength": 0.3,
+   "signal_stability": 0.2,
+   "low_noise": 0.2,
+   "low_drift": 0.15,
+   "repeatability": 0.15
+  },
+  "criteria": {
+   "signal_strength": {
+    "metric": "median_peak_to_peak_v",
+    "higher_is_better": true,
+    "description": "Median per-tap peak-to-peak voltage."
+   },
+   "signal_stability": {
+    "metric": "abs_drift_pct",
+    "higher_is_better": false,
+    "description": "Absolute % change between the first and last 50 s of taps."
+   },
+   "low_noise": {
+    "metric": "median_noise_rms_v",
+    "higher_is_better": false,
+    "description": "Median local noise RMS between taps (after mains filtering)."
+   },
+   "low_drift": {
+    "metric": "abs_trend_pct_per_100s",
+    "higher_is_better": false,
+    "description": "Absolute robust (Theil-Sen) trend slope in % per 100 s."
+   },
+   "repeatability": {
+    "metric": "repeatability_cv_pct",
+    "higher_is_better": false,
+    "description": "Tap-to-tap coefficient of variation (std of successive differences / sqrt 2 / mean), after removing the share explained by the sampling phase of the peak."
+   }
+  },
+  "ranking": [
+   {
+    "experiment_id": "91c1b6af336146d5afaeda968b18ecee",
+    "name": "PVDF + 10 wt% BaTiO3 (re-test)",
+    "composition_wt_pct": 10.0,
+    "is_synthetic": false,
+    "feature_set_id": "c7b90fff77464893be113a84dd30cc60",
+    "metrics": {
+     "n_taps": 3993,
+     "mean_positive_peak_v": 0.46544025407571693,
+     "mean_negative_peak_v": -0.2564836046499253,
+     "median_peak_to_peak_v": 0.6903489942128438,
+     "mean_peak_to_peak_v": 0.7219238587256422,
+     "median_energy_v2s": 0.001464236883471918,
+     "median_noise_rms_v": 0.0541823431517273,
+     "median_tap_snr_db": 18.44937681463465,
+     "tap_to_tap_cv_pct": 18.47196411438174,
+     "anomaly_fraction": 0.040320560981718004,
+     "sampling_interval_ms": 4.0,
+     "repeatability_cv_pct": 8.654805897582364,
+     "null_vpp_v": 0.2208639262610454,
+     "vpp_to_noise_floor_ratio": 3.125675640651704,
+     "noise_dominated": false,
+     "sampling_phase_r2": 0.8215197749629524,
+     "adc_step_v": 0.020000000000000018,
+     "noise_rms_in_adc_steps": 2.7091171575863626,
+     "median_vpp_in_adc_steps": 34.51744971064216,
+     "drift_pct": -8.1451881189236,
+     "abs_drift_pct": 8.1451881189236,
+     "trend_pct_per_100s": -1.4946667513668423,
+     "abs_trend_pct_per_100s": 1.4946667513668423,
+     "stability_label": "decreasing",
+     "spectral_snr_db": 12.514460092111284,
+     "spectral_sir_db": 8.214871856213797
+    },
+    "detection_ratio": 0.997100513259,
+    "joins_s": [],
+    "normalized": {
+     "signal_strength": 1.0,
+     "signal_stability": 1.0,
+     "low_noise": 0.0,
+     "low_drift": 1.0,
+     "repeatability": 1.0
+    },
+    "contributions": {
+     "signal_strength": 0.3,
+     "signal_stability": 0.2,
+     "low_noise": 0.0,
+     "low_drift": 0.15,
+     "repeatability": 0.15
+    },
+    "score": 0.8,
+    "rank": 1
+   },
+   {
+    "experiment_id": "a0f3cea614c34729bb2d262dd5c85a74",
+    "name": "PVDF + 20 wt% BaTiO3",
+    "composition_wt_pct": 20.0,
+    "is_synthetic": false,
+    "feature_set_id": "e2ba9d87028344c0865b9d52a3e8f7eb",
+    "metrics": {
+     "n_taps": 2466,
+     "mean_positive_peak_v": 0.12761063473041395,
+     "mean_negative_peak_v": -0.05533605317329839,
+     "median_peak_to_peak_v": 0.18105971882749655,
+     "mean_peak_to_peak_v": 0.18294668790371232,
+     "median_energy_v2s": 9.957225399833422e-05,
+     "median_noise_rms_v": 0.015228721429637798,
+     "median_tap_snr_db": 18.153724698025673,
+     "tap_to_tap_cv_pct": 23.189364239131905,
+     "anomaly_fraction": 0.029197080291970802,
+     "sampling_interval_ms": 4.0,
+     "repeatability_cv_pct": 19.562527702071854,
+     "null_vpp_v": 0.0620769610769094,
+     "vpp_to_noise_floor_ratio": 2.9166975265296102,
+     "noise_dominated": false,
+     "sampling_phase_r2": 0.2005931401562011,
+     "adc_step_v": 0.02,
+     "noise_rms_in_adc_steps": 0.7614360714818899,
+     "median_vpp_in_adc_steps": 9.052985941374827,
+     "drift_pct": 26.201577258393517,
+     "abs_drift_pct": 26.201577258393517,
+     "trend_pct_per_100s": 2.811638825274339,
+     "abs_trend_pct_per_100s": 2.811638825274339,
+     "stability_label": "conditioning",
+     "spectral_snr_db": 2.1114130715768042,
+     "spectral_sir_db": -7.491505201874516
+    },
+    "detection_ratio": 0.6178115804640715,
+    "joins_s": [],
+    "normalized": {
+     "signal_strength": 0.0,
+     "signal_stability": 0.004685697579681403,
+     "low_noise": 1.0,
+     "low_drift": 0.647685294010507,
+     "repeatability": 0.4642297666088535
+    },
+    "contributions": {
+     "signal_strength": 0.0,
+     "signal_stability": 0.0009371395159362806,
+     "low_noise": 0.2,
+     "low_drift": 0.09715279410157605,
+     "repeatability": 0.06963446499132803
+    },
+    "score": 0.3677243986088404,
+    "rank": 2
+   },
+   {
+    "experiment_id": "daf1b8af48e64ba182472d6d3d0ddcd8",
+    "name": "PVDF + 30 wt% BaTiO3",
+    "composition_wt_pct": 30.0,
+    "is_synthetic": false,
+    "feature_set_id": "4463528762b6436facb8387e9cec37ca",
+    "metrics": {
+     "n_taps": 3357,
+     "mean_positive_peak_v": 0.16913156894369988,
+     "mean_negative_peak_v": -0.24396924226955935,
+     "median_peak_to_peak_v": 0.4143293763730163,
+     "mean_peak_to_peak_v": 0.4131008112132593,
+     "median_energy_v2s": 0.0005991901261370184,
+     "median_noise_rms_v": 0.03022853873272538,
+     "median_tap_snr_db": 18.248542077372708,
+     "tap_to_tap_cv_pct": 32.005975475806295,
+     "anomaly_fraction": 0.044682752457551385,
+     "sampling_interval_ms": 4.0,
+     "repeatability_cv_pct": 29.01376039837516,
+     "null_vpp_v": 0.12322083840021181,
+     "vpp_to_noise_floor_ratio": 3.362494377998844,
+     "noise_dominated": false,
+     "sampling_phase_r2": 0.14424067736188528,
+     "adc_step_v": 0.04000000000000001,
+     "noise_rms_in_adc_steps": 0.7557134683181344,
+     "median_vpp_in_adc_steps": 10.358234409325405,
+     "drift_pct": 26.28658234541262,
+     "abs_drift_pct": 26.28658234541262,
+     "trend_pct_per_100s": 5.232722675568803,
+     "abs_trend_pct_per_100s": 5.232722675568803,
+     "stability_label": "increasing",
+     "spectral_snr_db": 3.421385929658527,
+     "spectral_sir_db": 0.13850831595412674
+    },
+    "detection_ratio": 0.8415146575905531,
+    "joins_s": [],
+    "normalized": {
+     "signal_strength": 0.45802978546724593,
+     "signal_stability": 0.0,
+     "low_noise": 0.6149313814745598,
+     "low_drift": 0.0,
+     "repeatability": 0.0
+    },
+    "contributions": {
+     "signal_strength": 0.13740893564017378,
+     "signal_stability": 0.0,
+     "low_noise": 0.12298627629491198,
+     "low_drift": 0.0,
+     "repeatability": 0.0
+    },
+    "score": 0.26039521193508575,
+    "rank": 3
+   }
+  ],
+  "methodology": "Each criterion is min-max normalised across the compared experiments (0 = worst, 1 = best, direction-aware) and combined as a weighted sum; weights are re-normalised to sum to 1. Scores are relative to this comparison set only.",
+  "caution": "Only one recording per composition is available, so differences include sample-to-sample and recording-to-recording variation. The ranking describes these recordings and does not establish a scientifically optimal composition.",
+  "n_compositions": 3,
+  "warnings": [
+   "Not ranked: Pure PVDF film. Their per-tap amplitude is less than twice the peak-to-peak of noise alone, so signal strength, drift and repeatability cannot be measured.",
+   "Recordings use different sampling intervals (2 ms, 4 ms). Pulses are only one or two samples wide, so peak amplitude depends on the sampling interval and the comparison is not like-for-like.",
+   "Oscilloscope vertical resolution differs between recordings (ADC steps of 20 mV, 40 mV), and the noise of PVDF + 20 wt% BaTiO3, PVDF + 30 wt% BaTiO3, Pure PVDF film is below 1.5 steps, so their noise values are mostly quantisation set by the volts-per-division setting. The low-noise criterion is therefore not a material property for these recordings.",
+   "Signal stability and low drift both measure drift, so together they carry the drift weight twice."
+  ],
+  "unranked": [
+   {
+    "experiment_id": "56d479fed1914faaac2e855934f60ef4",
+    "name": "Pure PVDF film",
+    "composition_wt_pct": 0.0,
+    "is_synthetic": false,
+    "feature_set_id": "93cf4550ac114ec4acf3e3cd4b560b30",
+    "metrics": {
+     "n_taps": 1465,
+     "mean_positive_peak_v": 0.2438230182769903,
+     "mean_negative_peak_v": -0.11921983624820581,
+     "median_peak_to_peak_v": 0.31626880379774186,
+     "mean_peak_to_peak_v": 0.36304285452519613,
+     "median_energy_v2s": 0.00018750625929505433,
+     "median_noise_rms_v": 0.03539014893600432,
+     "median_tap_snr_db": 15.49396543616082,
+     "tap_to_tap_cv_pct": 47.206004471596295,
+     "anomaly_fraction": 0.07713310580204778,
+     "sampling_interval_ms": 2.0,
+     "repeatability_cv_pct": 43.68594965471414,
+     "null_vpp_v": 0.16433165232515679,
+     "vpp_to_noise_floor_ratio": 1.9245763023909284,
+     "noise_dominated": true,
+     "sampling_phase_r2": 0.12672075038243036,
+     "adc_step_v": 0.040000000000000036,
+     "noise_rms_in_adc_steps": 0.8847537234001072,
+     "median_vpp_in_adc_steps": 7.906720094943539,
+     "drift_pct": -15.825924599827019,
+     "abs_drift_pct": 15.825924599827019,
+     "trend_pct_per_100s": -6.1555522757572625,
+     "abs_trend_pct_per_100s": 6.1555522757572625,
+     "stability_label": "not measurable",
+     "spectral_snr_db": -4.8453703382199,
+     "spectral_sir_db": -5.848304877590566
+    },
+    "detection_ratio": 0.36710222795603636,
+    "joins_s": [
+     400.0
+    ],
+    "reason": "Amplitude is less than twice the noise-only peak-to-peak; amplitude-based criteria are not measurable."
+   }
+  ]
+ },
+ "optimization": {
+  "suggested_next_composition_wt_pct": 9.0,
+  "leave_one_out": {
+   "rmse_gp": 0.31224746289845934,
+   "rmse_mean_of_others": 0.31224074389258544,
+   "skill_vs_mean": -2.1518671106557363e-05,
+   "coverage_95": 0.3333333333333333,
+   "n": 3
+  },
+  "hyperparameters_at_bounds": [
+   "signal_variance",
+   "length_scale",
+   "noise_level"
+  ],
+  "kernel": "0.1**2 * Matern(length_scale=3, nu=2.5) + WhiteKernel(noise_level=0.99)",
+  "excluded_experiments": [
+   {
+    "name": "Pure PVDF film",
+    "composition_wt_pct": 0.0,
+    "reason": "amplitude below twice the noise-only peak-to-peak"
+   }
+  ],
+  "limitation": "Only 3 independent experimental point(s). The Gaussian process interpolates between very few samples and its uncertainty band reflects model assumptions as much as data. Use the suggestion to choose the next composition to fabricate, not as a validated optimum. Leave-one-out check: the model predicts a held-out composition no better than the mean of the others (RMSE 0.312 versus 0.312), so it has no demonstrated predictive skill and the suggestion reflects the model's assumptions rather than the data. Fitted hyperparameters sit at their bounds (signal_variance, length_scale, noise_level), so they are not identified by the data. Excluded because their amplitude is at the noise floor: 0 wt%."
+ }
+}

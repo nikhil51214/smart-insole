@@ -1,0 +1,84 @@
+== 21:44:19 teardown of any previous stack
+== 21:44:22 README steps: env file with a generated password (upload limit 20 MB for the size-limit probes)
+ok: example password replaced
+ok: compose file valid
+== 21:44:22 build
+ok: images built
+== 21:45:02 up
+backend: Up 35 seconds (healthy)
+db: Up 41 seconds (healthy)
+frontend: Up 30 seconds (healthy)
+{"status":"ok","database":"ok","environment":"production","max_upload_mb":20}
+== 21:45:44 API probe on the empty database
+probe: PASS 148 FAIL 0
+== 21:46:07 edge-case uploads
+'two_rows.csv'                           upload 422 {"detail":"The file has 2 data rows; at least 500 are needed to detect taps and measure drift."}
+'nans.csv'                               upload 201 status=ready stored_as='nans.csv' analysis=done Completed
+'inf_flat.csv'                           upload 201 status=ready stored_as='inf_flat.csv' analysis=done Completed
+'all_zero.csv'                           upload 201 status=ready stored_as='all_zero.csv' analysis=done Completed
+'constant_time.csv'                      upload 201 status=ready stored_as='constant_time.csv' analyze 409 {"detail":"Upload a dataset and confirm its column mapping befo
+'decreasing_time.csv'                    upload 201 status=ready stored_as='decreasing_time.csv' analyze 409 {"detail":"Upload a dataset and confirm its column mapping be
+'../../../../etc/cron.d/x.csv'           upload 201 status=ready stored_as='x.csv' analysis=done Completed
+'a\x00b.csv'                             upload 201 status=ready stored_as='a_00b.csv' analysis=done Completed
+'semicolon_comma_decimal.csv'            upload 201 status=ready stored_as='semicolon_comma_decimal.csv' analysis=done Completed
+'huge_values.csv'                        upload 201 status=ready stored_as='huge_values.csv' analysis=done Completed
+valid-structure xlsx bomb (305 kB compressed): 422 in 0.0s {"detail":"This workbook expands to 101 MB from 0.30 MB, which is beyond what this tool reads safely (300 MB, 1
+== 21:46:16 concurrency and deletion during a job
+two concurrent analyse requests: 202 202
+  results: done  | done 
+  latest taps after concurrent runs: 200 2392
+  overview still OK: 200
+delete while job running: 204 
+  job afterwards: removed with its experiment 
+  experiment afterwards: 404 | overview: 200
+== 21:46:33 reset and seed
+uploaded 0wt_pvdf.csv: status=ready, warnings=4
+  n_taps 1465
+uploaded 10wt_batio3.csv: status=ready, warnings=4
+  n_taps 3993
+uploaded 20wt_batio3.csv: status=ready, warnings=4
+  n_taps 2466
+uploaded 30wt_batio3.csv: status=ready, warnings=4
+  n_taps 3357
+added reference point: Kim et al. 2018
+== 21:47:41 backend test suite inside the production image
+82 passed, 1 warning in 34.05s
+== 21:48:20 responsiveness during a large upload
+upload 201 in 1.68s; /api/health during it: max 0.302s, median 0.005s
+== 21:48:23 browser journey through the UI
+OK   experiment created from the Upload page
+OK   recording uploaded and inspected
+OK   analysis completed in the background job
+OK   experiment page shows the analysis (f5174aaa46b04f8c8559eee2cd564bea)
+OK   taps page renders for the new recording
+OK   anomaly page renders for the new recording
+OK   drift page renders for the new recording
+OK   signal page renders for the new recording
+OK   report generated and downloaded (2200 kB, valid PDF header)
+OK   report still listed after a reload (persisted)
+steps passed: 10
+console errors: none
+HTTP responses >= 400: none
+== 21:48:52 persistence across docker compose down / up
+{"analysed_experiments": 5, "detected_taps": 12873, "experiments": 5, "recordings": 5, "synthetic_experiments": 0, "synthetic_taps": 0}
+1 reports
+0f6c3aeb17bf14f9
+ok: identical data, report list and PDF bytes after down/up
+== 21:49:43 page audit (axe-core, console, HTTP, overflow, dead buttons)
+pages 28 | axe nodes 0 | console/http errors 0 | overflow 0 | dead buttons 0
+== 21:57:55 security headers as served
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+permissions-policy: camera=(), microphone=(), geolocation=()
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+== 21:57:55 containers
+backend: Up 8 minutes (healthy)
+db: Up 8 minutes (healthy)
+frontend: Up 8 minutes (healthy)
+uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+uid=100(app) gid=101(app) groups=101(app)
+== 21:57:56 done
