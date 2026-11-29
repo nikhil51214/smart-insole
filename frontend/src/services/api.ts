@@ -3,7 +3,7 @@ import type {
   FilterStep, GaitDataset, Job, Optimization, Overview, PulseWave, ReferencePoint, Report, SignalView, Spectrum, TapParams, TapPreview,
 } from "@/types/api";
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "/api").replace(/\/$/, "");
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "https://smart-insole-backend.onrender.com/api").replace(/\/$/, "");
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
