@@ -38,11 +38,13 @@ services:
     plan: free
     region: oregon
     healthCheckPath: /
+    dockerBuildArgs:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://smart-insole-backend.onrender.com/api
     envVars:
       - key: PORT
         value: "3000"
       - key: BACKEND_URL
-        fromService:
-          type: web
-          name: smart-insole-backend
-          property: host
+        value: https://smart-insole-backend.onrender.com
+      - key: NEXT_PUBLIC_API_URL
+        value: https://smart-insole-backend.onrender.com/api
