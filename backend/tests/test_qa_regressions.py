@@ -232,3 +232,23 @@ def test_security_headers_and_cors(client):
     assert r.headers.get("access-control-allow-credentials") != "true"
     pre = client.options("/api/experiments", headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "POST"})
     assert "access-control-allow-origin" not in pre.headers
+
+
+def test_comparison_metrics_carry_error_bar_bounds():
+    # the comparison bar charts draw the interquartile range of per-tap values and the drift change's 95% interval
+    import numpy as np
+
+    from app.services.comparison import experiment_metrics
+
+    rng = np.random.default_rng(0)
+    vpp = rng.uniform(0.2, 0.6, 200)
+    rows = [{"peak_to_peak_v": v, "positive_peak_v": v * 0.4, "negative_peak_v": -v * 0.6, "energy_v2s": v ** 2 * 1e-3,
+             "noise_rms_v": 0.02, "snr_db": 15.0} for v in vpp]
+    m = experiment_metrics(rows, {"window_change": {"pct": -8.0, "ci95": [-10.0, -6.0]}}, None, None)
+    for k in ("median_peak_to_peak_v", "median_positive_peak_v", "median_negative_peak_v", "median_energy_v2s",
+              "median_noise_rms_v", "median_tap_snr_db"):
+        assert m[f"{k}_q25"] <= m[k] <= m[f"{k}_q75"], k
+    assert np.isclose(m["median_peak_to_peak_v_q25"], np.percentile(vpp, 25))
+    assert (m["drift_pct_ci_lo"], m["drift_pct_ci_hi"]) == (-10.0, -6.0)
+    no_ci = experiment_metrics(rows, {"window_change": {"pct": None}}, None, None)
+    assert no_ci["drift_pct_ci_lo"] is None and no_ci["drift_pct_ci_hi"] is None

@@ -42,6 +42,14 @@ def experiment_metrics(rows: list[dict], drift: dict | None, anomaly_fraction: f
         "anomaly_fraction": anomaly_fraction,
         "sampling_interval_ms": 1000.0 / fs_hz if fs_hz else None,
     }
+    out["median_positive_peak_v"] = float(np.median(pos))
+    out["median_negative_peak_v"] = float(np.median(neg))
+    # per-tap spread for the comparison bar charts: interquartile range (25th and 75th percentiles of the tap values)
+    spread = {"median_peak_to_peak_v": vpp, "median_positive_peak_v": pos, "median_negative_peak_v": neg,
+              "median_energy_v2s": en, "median_noise_rms_v": noise, "median_tap_snr_db": snr_tap}
+    for k, arr in spread.items():
+        q25, q75 = (float(x) for x in np.percentile(arr, [25, 75])) if len(arr) else (None, None)
+        out[f"{k}_q25"], out[f"{k}_q75"] = q25, q75
     diag = diag or {}
     out["repeatability_cv_pct"] = diag.get("tap_to_tap_cv_phase_corrected_pct", out["tap_to_tap_cv_pct"])
     for k in ("null_vpp_v", "vpp_to_noise_floor_ratio", "noise_dominated", "sampling_phase_r2", "adc_step_v",
@@ -50,6 +58,8 @@ def experiment_metrics(rows: list[dict], drift: dict | None, anomaly_fraction: f
     if drift:
         wc = drift.get("window_change", {})
         out["drift_pct"] = wc.get("pct")
+        ci = wc.get("ci95") or [None, None]
+        out["drift_pct_ci_lo"], out["drift_pct_ci_hi"] = ci[0], ci[1]
         out["abs_drift_pct"] = abs(wc["pct"]) if wc.get("pct") is not None else None
         sl = drift.get("trend_slope", {}).get("slope_pct_per_100s")
         out["trend_pct_per_100s"] = sl

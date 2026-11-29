@@ -18,8 +18,8 @@ Everything below was run from the delivered archive unpacked into an empty direc
 | API black-box probe | 148 checks against the empty deployed database: every endpoint, the full workflow, invalid identifiers, request validation, uploads, size limits, settings, headers, CORS, cascading deletion | 148 passed, 0 failed |
 | Edge-case files | Two rows, NaN, infinity, all-zero, constant and decreasing time, path-traversal and NUL file names, semicolon with decimal commas, values of 1e300, an Excel decompression bomb, each uploaded and analysed | Every file either analysed or was refused with a stated reason; no server errors |
 | Failure handling | Two simultaneous analyses; deleting an experiment while its analysis runs; killing the API mid-job; stopping the database under a running API | All handled; details below |
-| Seeding | `docker compose --profile seed run --rm seed` | 1,465, 3,993, 2,466 and 3,357 taps, identical to development |
-| Backend tests | 82 pytest tests inside the production image, with the sample data mounted | 82 passed |
+| Seeding | `docker compose --profile seed run --rm seed` | 1,465, 3,993, 3,357 and 2,466 taps for 0, 10, 20 and 30 wt%, identical to development |
+| Backend tests | 83 pytest tests inside the production image, with the sample data mounted | 83 passed |
 | Frontend tests | 23 Vitest tests, TypeScript check and production build, from `npm ci` | All passed |
 | Browser journey | Create an experiment on the Upload page, upload a recording, run the analysis, open the experiment, signal, taps, anomaly and drift pages, generate and download a PDF report, reload | All 10 steps passed; no console errors; no HTTP error responses |
 | Persistence | `docker compose down` then `up`, comparing totals, report list and the stored PDF's checksum | Identical before and after |

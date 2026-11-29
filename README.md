@@ -4,6 +4,8 @@ A full-stack research platform for characterising BaTiO₃/PVDF piezoelectric in
 
 The four recordings supplied with the project (0, 10, 20 and 30 wt% BaTiO₃, Tektronix MSO24 exports) are in `sample_data/` and can be loaded with one command.
 
+**Label correction (30 November 2026).** The 20 wt% and 30 wt% recordings were originally filed under each other's names. The two files in `sample_data/` have been swapped, and the tests, validation documents, screenshots and example report now use the corrected labels. The bar charts on the Material comparison page now carry error bars: each bar is the median over taps with the interquartile range (25th to 75th percentile) as whiskers, and the drift bar shows its 95% block-bootstrap interval. The raw audit outputs in `docs/audit/*.json` and the log in `docs/qa/final_verification_log.txt` were produced before the correction and still use the old labels, so in those files read 20 wt% as 30 wt% and the reverse. A deployment seeded before this date (including the hosted demo) keeps the old labels until its database is re-seeded.
+
 ## Stack
 
 | Layer | Technology |
@@ -29,7 +31,7 @@ backend/
     models/ schemas/ database/ core/ utils/
   alembic/               database migrations
   scripts/seed_experiments.py   loads and analyses the sample recordings
-  tests/                 82 pytest tests (unit, API, real-data regression, ML-audit and QA regressions)
+  tests/                 83 pytest tests (unit, API, real-data regression, ML-audit and QA regressions)
 frontend/
   src/app/               13 dashboard sections plus experiment detail
   src/components/        UI kit, charts, layout
@@ -104,7 +106,7 @@ This creates the four experiments, uploads the CSV files with the same settings 
 ## Tests and checks
 
 ```bash
-cd backend && TEST_DATABASE_URL=postgresql+psycopg://insole:YOUR_PASSWORD@localhost:5432/insole_test pytest   # 82 tests
+cd backend && TEST_DATABASE_URL=postgresql+psycopg://insole:YOUR_PASSWORD@localhost:5432/insole_test pytest   # 83 tests
 cd frontend && npm test                    # 23 Vitest tests
 cd frontend && npm run typecheck && npm run build
 ```

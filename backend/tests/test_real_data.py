@@ -51,11 +51,12 @@ def test_tap_rate_is_8hz(analysed):
 def test_10wt_has_best_signal_to_interference(analysed):
     sir = {c: a["snr"]["raw"]["sir_db"] for c, a in analysed.items()}
     assert sir[10] == max(sir.values()) and sir[10] > 0
-    assert sir[0] < 0 and sir[20] < 0
+    assert sir[0] < 0 and sir[30] < 0  # 20 wt% sits near 0 dB (signal and mains comparable)
 
 
-def test_30wt_extreme_spike_exists(analysed):
-    assert analysed[30]["sig"].v.min() < -2.5
+def test_20wt_extreme_spike_exists(analysed):
+    # The single -2.94 V glitch is in the 20 wt% recording (composition labels corrected 30 Nov 2026).
+    assert analysed[20]["sig"].v.min() < -2.5
 
 
 def test_high_filler_conditioning_and_10wt_decline(analysed):
