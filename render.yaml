@@ -20,7 +20,7 @@ services:
           name: smart-insole-db
           property: connectionString
       - key: DATA_DIR
-        value: /tmp/insole_data
+        value: /data
       - key: CORS_ORIGINS
         value: "*"
       - key: ENVIRONMENT

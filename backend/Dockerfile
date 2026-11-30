@@ -11,6 +11,7 @@ COPY alembic ./alembic
 COPY app ./app
 COPY scripts ./scripts
 COPY tests ./tests
+COPY sample_data ./sample_data
 COPY docker-entrypoint.sh ./
 
 RUN useradd --create-home --uid 1000 appuser && mkdir -p /data && chown -R appuser /app /data && chmod +x docker-entrypoint.sh
