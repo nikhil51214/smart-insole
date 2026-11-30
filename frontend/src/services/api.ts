@@ -9,23 +9,38 @@ export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  let res: Response;
-  try {
-    // Only JSON bodies need a Content-Type; sending it on GET would force a CORS preflight before every read.
-    const jsonBody = typeof init?.body === "string";
-    res = await fetch(`${API_URL}${path}`, { ...init, headers: jsonBody ? { "Content-Type": "application/json", ...(init?.headers || {}) } : init?.headers });
-  } catch {
-    throw new ApiError(0, `Cannot reach the API at ${API_URL}. Is the backend running?`);
-  }
-  if (!res.ok) {
-    let msg = `${res.status} ${res.statusText}`;
+async function request<T>(path: string, init?: RequestInit, retries = 2): Promise<T> {
+  let res: Response | undefined;
+  const jsonBody = typeof init?.body === "string";
+  const headers = jsonBody ? { "Content-Type": "application/json", ...(init?.headers || {}) } : init?.headers;
+
+  for (let attempt = 0; attempt <= retries; attempt++) {
     try {
-      const body = await res.json();
+      res = await fetch(`${API_URL}${path}`, { ...init, headers });
+      if (res.status === 502 || res.status === 503 || res.status === 504) {
+        if (attempt < retries) {
+          await new Promise((r) => setTimeout(r, 1500));
+          continue;
+        }
+      }
+      break;
+    } catch {
+      if (attempt < retries) {
+        await new Promise((r) => setTimeout(r, 1500));
+        continue;
+      }
+      throw new ApiError(0, `Cannot reach the API at ${API_URL}. Is the backend running?`);
+    }
+  }
+
+  if (!res || !res.ok) {
+    let msg = res ? `${res.status} ${res.statusText}` : "No response from server";
+    try {
+      const body = await res?.json();
       if (typeof body.detail === "string") msg = body.detail;
       else if (Array.isArray(body.detail)) msg = body.detail.map((d: { loc?: string[]; msg: string }) => `${(d.loc || []).slice(1).join(".")}: ${d.msg}`).join("; ");
     } catch { /* non-JSON error */ }
-    throw new ApiError(res.status, msg);
+    throw new ApiError(res?.status ?? 0, msg);
   }
   if (res.status === 204) return undefined as T;
   return res.json() as Promise<T>;
